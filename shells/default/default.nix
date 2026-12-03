@@ -4,13 +4,11 @@
   system,
   ...
 }:
+let
+  gitHooks = inputs.self.checks.${system}.git-hooks;
+in
 pkgs.mkShell {
-  packages = with pkgs; [
-    nixfmt
-    deadnix
-    statix
-  ];
+  packages = gitHooks.enabledPackages;
 
-  inherit (inputs.self.checks.${system}.git-hooks) shellHook;
-  buildInputs = inputs.self.checks.${system}.git-hooks.enabledPackages;
+  inherit (gitHooks) shellHook;
 }
